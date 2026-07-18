@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Сериал «Кузян» — 10 серий</title>
+    <style>
+      :root {
+        --bg-dark: #121212;
+        --bg-card: #1e1e1e;
+        --accent: #FFC107; /* жёлтый акцент */
+        --accent-hover: #FFD700;
+        --text: #ffffff;
+        --text-muted: #aaaaaa;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text);
+        font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        line-height: 1.6;
+      }
+
+      /* Баннер-обложка */
+      .hero {
+        position: relative;
+        height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://via.placeholder.com/1920x1080/1a1a1a/333?text=KUZYAN+SERIES') no-repeat center/cover;
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+      }
+      .hero button {
+        margin-top: 30px;
+        padding: 14px 32px;
+        background: var(--accent);
+        color: #000;
+        border: none;
+        font-weight: bold;
+        font-size: 1.1rem;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: transform 0.2s, background 0.2s;
+      }
+      .hero button:hover {
+        transform: scale(1.05);
+        background: var(--accent-hover);
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      section { margin-bottom: 60px; }
+      h2 {
+        font-size: 2rem;
+        margin-bottom: 24px;
+        border-left: 5px solid var(--accent);
+        padding-left: 16px;
+      }
+
+      /* О сериале */
+      .about-text {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        max-width: 700px;
+      }
+
+      /* Серии */
+      .episodes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 24px;
+      }
+      .episode-card {
+        background: var(--bg-card);
+        border-radius: 12px;
+        overflow: hidden;
+        padding: 20px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        border: 1px solid #333;
+      }
+      .episode-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 24px rgba(255,193,7,0.15);
+      }
+      .episode-num {
+        color: var(--accent);
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
+      .episode-title {
+        margin: 8px 0 12px;
+        font-size: 1.1rem;
+      }
+      .episode-desc {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+      .watch-link {
+        display: inline-block;
+        padding: 8px 16px;
+        background: #333;
+        color: var(--text);
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 0.9rem;
+      }
+      .watch-link:hover { background: var(--accent); color: #000; }
+
+      /* Скоро новые серии */
+      .coming-soon {
+        background: rgba(255,193,7,0.05);
+        padding: 32px;
+        border-radius: 12px;
+        text-align: center;
+      }
+      .coming-soon h3 { margin-bottom: 12px; }
+
+      /* Футер */
+      footer {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-muted);
+        border-top: 1px solid #333;
+      }
+
+      @media (max-width: 600px) {
+        .hero h1 { font-size: 2.2rem; }
+        .container { padding: 20px 15px; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Баннер -->
+    <header class="hero">
+      <div>
+        <h1>Кузян и все и всё</h1>
+        <p>10 серий. История, которая цепляет.</p>
+        <button onclick="document.getElementById('episodes').scrollIntoView({behavior:'smooth'})">Смотреть серии</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- О сериале -->
+      <section>
+        <h2>О сериале</h2>
+        <p class="about-text">
+          «Кузян и все и всё» — это история про кота Кузяна и его друзей. В каждом эпизоде — новые повороты, крутые моменты и персонажи, за которых переживаешь. Всего 10 серий: смотри подряд или по одной.
+        </p>
+      </section>
+
+      <!-- Серии -->
+      <section id="episodes">
+        <h2>Все серии</h2>
+        <div class="episodes-grid">
+          <!-- Серия 1 -->
+          <div class="episode-card">
+            <div class="episode-num">Серия 1</div>
+            <h3 class="episode-title">Охота на Кузяна</h3>
+            <p class="episode-desc">На знаменитого кота по имени Кузян, охотятся его друзья. Кузян пытается защититься, но у него это плохо получается.</p>
+            <a href="https://www.youtube.com/watch?v=M3PCOpfKBk8" class="watch-link">Смотреть</a>
+          </div>
+
+          <!-- Серия 2 -->
+          <div class="episode-card">
+            <div class="episode-num">Серия 2</div>
+            <h3 class="episode-title">Попрошайки</h3>
+            <p class="episode-desc">К Кузяну приходят попрошайки, которые хотят от него денег.</p>
+            <a href="https://www.youtube.com/watch?v=X9hlXwViJCs" class="watch-link">Смотреть</a>
+          </div>
+
+          <!-- Серия 3 -->
+          <div class="episode-card">
+            <div class="episode-num">Серия 3</div>
+            <h3 class="episode-title">Возращение брата</h3>
+            <p class="episode-desc">Домой к Кузяше пришёл его брат, который год назад ушёл в армию.</p>
+            <a href="https://www.youtube.com/watch?v=rANtY7ElTno" class="watch-link">Смотреть</a>
+          </div>
+
+          <!-- Серия 4 -->
+          <div class="episode-card">
+            <div class="episode-num">Серия 4</div>
+            <h3 class="episode-title">Путешествие</h3>
+            <p class="episode-desc">Кузян и его друзья едут на Юг, где хорошо проводят время.</p>
+            <a href="https://www.youtube.com/watch?v=4batl3twuMc" class="watch-link">Смотреть</a>
+          </div>
+
+          <!-- Серия 5 -->
+          <div class="episode-card">
+            <div class="episode-num">Серия 5</div>
+            <h3 class="episode-title">Ловушка</h3>
+            <p class="episode-desc">Кузян праздновал своё день рождение, но вдруг, в дверь постучали...</p>
+            <a href="https://www.youtube.com/watch?v=WBw5n9K9-9Y" class="watch-link">Смотреть</a>
+          </div>
+
+          <!-- Серия 6 -->
+          <div class="episode-card">
+            <div class="episode-num">Серия 6</div>
+            <h3 class="episode-title">Бездомный</h3>
+            <p class="episode-desc">День Кузяна начинался как обычно, пока ему не постучали в дверь.</p>
+            <a href="https://www.youtube.com/watch?v=bUimMEhPAmY" class="watch-link">Смотреть</a>
+          </div>
+
+          <!-- Серия 7 -->
+          <div class="episode-card">
+            <div class="episode-num">Серия 7</div>
+            <h3 class="episode-title">Деревня Кузяна</h3>
+            <p class="episode-desc">Кузян просыпается у себя на даче, где хорошо проводит время со своими друзьями.</p>
+            <a href="https://www.youtube.com/watch?v=z1rPCfohh6o" class="watch-link">Смотреть</a>
+          </div>
+
+          <!-- Серия 8 -->
+          <div class="episode-card">
+            <div class="episode-num">Серия 8</div>
+            <h3 class="episode-title">Большая кража</h3>
+            <p class="episode-desc">Кузяна обокрали воры, но для него это не так значительно.</p>
+            <a href="https://www.youtube.com/watch?v=wdRTRwK_ogI" class="watch-link">Смотреть</a>
+          </div>
+
+          <!-- Серия 9 -->
+          <div class="episode-card">
+            <div class="episode-num">Серия 9</div>
+            <h3 class="episode-title">Деление добычи</h3>
+            <p class="episode-desc">Воры делят деньги, но это у них не совсем получается...</p>
+            <a href="https://youtu.be/Rg9u03EUnCI" class="watch-link">Смотреть</a>
+          </div>
+
+          <!-- Серия 10 -->
+          <div class="episode-card">
+            <div class="episode-num">Серия 10</div>
+            <h3 class="episode-title">Время провосудия</h3>
+            <p class="episode-desc">К Кузяше домой вламывается полицейский, для того, что бы орестовать его.</p>
+            <a href="https://youtu.be/EVOcHo6zPN4" class="watch-link">Смотреть</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Скоро новые серии -->
+      <section class="coming-soon">
+        <h3>Скоро новые серии!</h3>
+        <p>Подпишись, чтобы не пропустить анонс. Мы готовим продолжение истории «Кузяна».</p>
+        <br/>
+        <form onsubmit="event.preventDefault(); alert('Спасибо! Мы сообщим, когда выйдут новые серии.');">
+          <input type="email" placeholder="Твой e-mail" style="padding:10px; width:100%; max-width:300px; border-radius:6px; border:1px solid #444; background:#222; color:#fff;"/>
+          <button type="submit" style="margin-top:12px; padding:10px 24px; background:var(--accent); border:none; border-radius:6px; font-weight:bold; cursor:pointer;">Подписаться</button>
+        </form>
+      </section>
+    </div>
+
+    <footer>
+      &copy; 2026 Сериал «Кузян». Все права защищены.<br/>
+      Сделано для фанатов и будущих зрителей.
+    </footer>
+  </body>
+</html>
+
